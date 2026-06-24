@@ -1,0 +1,6 @@
+{
+  "name": "Film Oracle",
+  "description": "AI-Powered Personal Movie Advisor designed to help users find the perfect movie based on their mood, interests, and cinema soul.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

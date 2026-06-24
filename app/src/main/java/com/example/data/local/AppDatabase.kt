@@ -1,0 +1,41 @@
+package com.example.data.local
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(
+    entities = [
+        WatchlistItem::class,
+        WatchedMovieItem::class,
+        FavoriteMovieItem::class,
+        SavedPrescriptionItem::class,
+        UserProfileItem::class
+    ],
+    version = 1,
+    exportSchema = false
+)
+abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun oracleDao(): OracleDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: AppDatabase? = null
+
+        fun getDatabase(context: Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDatabase::class.java,
+                    "film_oracle_database"
+                )
+                .fallbackToDestructiveMigration() // Simple for development
+                .build()
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}
